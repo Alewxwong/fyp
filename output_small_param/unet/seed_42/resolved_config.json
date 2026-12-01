@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "output_dir": "outputs_small_param",
+  "data": {
+    "root": "/data1/ieug23/wth023/ufno/RadioMapSeer",
+    "manifest": "data/manifests/irt2.csv",
+    "split_dir": "data/splits",
+    "image_size": 256,
+    "input_mode": "five",
+    "tx_sigma": 2.0,
+    "num_workers": 8,
+    "pin_memory": true,
+    "augment": true,
+    "min_db": -127.0,
+    "max_db": -47.0
+  },
+  "training": {
+    "epochs": 400,
+    "batch_size": 32,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 60,
+    "amp": false,
+    "grad_clip": 1.0,
+    "loss": "l1",
+    "gradient_weight": 0.0,
+    "scheduler": "cosine",
+    "min_lr": 1e-06,
+    "save_predictions": true
+  },
+  "model": {
+    "in_channels": 5,
+    "out_channels": 1,
+    "name": "unet",
+    "base_width": 3
+  }
+}
